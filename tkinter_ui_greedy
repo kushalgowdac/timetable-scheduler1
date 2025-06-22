@@ -1,0 +1,99 @@
+import tkinter as tk
+from tkinter import ttk
+import json
+
+# Main application class for timetable display
+class TimetableApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Class Timetable Scheduler")
+
+        # Load timetable data from JSON
+        try:
+            with open("timetable.json", "r") as f:
+                self.timetable = json.load(f)
+        except FileNotFoundError:
+            print("Error: timetable.json not found")
+            self.timetable = []
+
+        # Define grid parameters
+        self.days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+        self.times = ["9AM", "10AM", "11AM", "12PM", "1PM", "2PM"]
+        self.rooms = ["Classroom1", "Classroom2", "Classroom3", "Lab1", "Lab2"]
+        self.semesters = ["Sem1", "Sem3", "Sem5"]
+        self.teachers = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"]
+
+        # Filter selection frame
+        filter_frame = tk.Frame(self.root)
+        filter_frame.grid(row=0, column=0, columnspan=7, pady=10)
+
+        # Room dropdown
+        tk.Label(filter_frame, text="Room:").grid(row=0, column=0, padx=5)
+        self.room_var = tk.StringVar(value="All")
+        room_menu = ttk.Combobox(filter_frame, textvariable=self.room_var,
+                                 values=["All"] + self.rooms)
+        room_menu.grid(row=0, column=1, padx=5)
+        room_menu.bind("<<ComboboxSelected>>", self.update_timetable)
+
+        # Semester dropdown
+        tk.Label(filter_frame, text="Semester:").grid(row=0, column=2, padx=5)
+        self.sem_var = tk.StringVar(value="All")
+        sem_menu = ttk.Combobox(filter_frame, textvariable=self.sem_var,
+                                values=["All"] + self.semesters)
+        sem_menu.grid(row=0, column=3, padx=5)
+        sem_menu.bind("<<ComboboxSelected>>", self.update_timetable)
+
+        # Teacher dropdown
+        tk.Label(filter_frame, text="Teacher:").grid(row=0, column=4, padx=5)
+        self.teacher_var = tk.StringVar(value="All")
+        teacher_menu = ttk.Combobox(filter_frame, textvariable=self.teacher_var,
+                                   values=["All"] + self.teachers)
+        teacher_menu.grid(row=0, column=5, padx=5)
+        teacher_menu.bind("<<ComboboxSelected>>", self.update_timetable)
+
+        # Create timetable grid
+        self.grid_labels = {}
+        # Day labels (rows)
+        for i, day in enumerate(self.days):
+            tk.Label(self.root, text=day, font=("Arial", 10, "bold")).grid(row=i+2, column=0, padx=5, pady=5)
+        # Time labels (columns)
+        for j, time in enumerate(self.times):
+            tk.Label(self.root, text=time, font=("Arial", 10, "bold")).grid(row=1, column=j+1, padx=5, pady=5)
+        # Grid cells
+        for i in range(len(self.days)):
+            for j in range(len(self.times)):
+                label = tk.Label(self.root, text="", borderwidth=1, relief="solid", width=20, height=4)#change height if texts is out of grid cell
+                label.grid(row=i+2, column=j+1, padx=2, pady=2)
+                self.grid_labels[(i, j)] = label
+
+        # Display initial timetable
+        self.update_timetable()
+
+    def update_timetable(self, event=None):
+        # Clear grid
+        for label in self.grid_labels.values():
+            label.config(text="")
+
+        # Get filter values
+        selected_room = self.room_var.get()
+        selected_sem = self.sem_var.get()
+        selected_teacher = self.teacher_var.get()
+
+        # Filter and display slots
+        for slot in self.timetable:
+            # Apply filters (show slot if it matches all selected filters)
+            if (selected_room == "All" or slot["room"] == selected_room) and \
+               (selected_sem == "All" or slot["semester"] == selected_sem) and \
+               (selected_teacher == "All" or slot["teacher"] == selected_teacher):
+                day_idx = self.days.index(slot["day"])
+                time_idx = self.times.index(slot["time"])
+                text = f"{slot['subject']}\n{slot['teacher']}\n{slot['semester']}"
+                if selected_room == "All":
+                    text += f"\n{slot['room']}"  # Show room if not filtered
+                self.grid_labels[(day_idx, time_idx)].config(text=text)
+
+# Run the application
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = TimetableApp(root)
+    root.mainloop()
