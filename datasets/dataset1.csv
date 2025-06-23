@@ -1,0 +1,16 @@
+name,semester,credits,type,teacher,hours_needed
+Math,Sem1,3,Theory,T1,3
+Physics,Sem1,3,Theory,T2,3
+Chemistry,Sem1,3,Theory,T3,3
+English,Sem1,3,Theory,T4,3
+CS101,Sem1,3,Theory,T5,3
+Algorithms,Sem3,3,Theory,T1,3
+DataStruct,Sem3,3,Theory,T6,3
+DBMS,Sem3,3,Theory,T7,3
+OS,Sem3,3,Theory,T8,3
+Networks,Sem3,3,Theory,T5,3
+AI,Sem5,4,Lab,T2,4
+ML,Sem5,4,Lab,T6,4
+Compilers,Sem5,4,Lab,T7,4
+Graphics,Sem5,4,Lab,T3,4
+IoT,Sem5,4,Lab,T4,4
