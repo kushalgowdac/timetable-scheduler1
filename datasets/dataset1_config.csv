@@ -1,6 +1,10 @@
 resource_type,value
 room,Classroom1
+<<<<<<< HEAD
 room,Classroom2
 room,Classroom3
 room,Lab1
 room,Lab2
+=======
+room,Classroom2
+>>>>>>> harshith
