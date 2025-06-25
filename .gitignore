@@ -1,3 +1,4 @@
 timetable.json
 *.exe
 *.out
+node_modules
